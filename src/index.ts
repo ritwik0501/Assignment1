@@ -11,7 +11,7 @@ import "dotenv/config"
 const app=express();
 app.use(express.json());
 
-app.use(session({ secret: "secretauth", resave: false, saveUninitialized: true }));
+app.use(session({ secret: process.env.GOOGLESECRET||"secret", resave: false, saveUninitialized: true }));
 app.use(passport.initialize());
 app.use(passport.session());
 
@@ -25,6 +25,6 @@ app.get("/",(req:Request,res:Response)=>{
 app.use("/api",apiRoute);
 
 app.listen(3000,()=>{
-    console.log("port is runnig");
+    console.log("server  is runnig");
     
 })
